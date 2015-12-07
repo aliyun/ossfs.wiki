@@ -6,7 +6,7 @@
 
 [Ubuntu14.04]()
 
-[CentOS7.0]()
+[CentOS7.0](http://gosspublic.alicdn.com/ossfs_1.7.9_centos7.0_x86_64.rpm)
 
 ## 安装运行
 
