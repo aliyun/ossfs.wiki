@@ -4,9 +4,9 @@
 
 ### ossfs 1.7.9
 
-[Ubuntu14.04]()
+[Ubuntu14.04 64bits]()
 
-[CentOS7.0](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9_centos7.0_x86_64.rpm)
+[CentOS7.0 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9_centos7.0_x86_64.rpm)
 
 ## 安装运行
 
