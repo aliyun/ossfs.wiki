@@ -1,0 +1,27 @@
+## 安装包下载
+
+我们已经为常见linux发行版制作了ossfs安装包，请从下面链接下载。
+
+### ossfs 1.7.9
+
+[Ubuntu14.04]()
+
+[CentOS7.0]()
+
+## 安装运行
+
+**Ubuntu**
+
+首先安装gdebi，然后使用gdebi安装。
+
+```
+sudo apt-get update
+sudo apt-get install gdebi-core
+sudo gdebi your_ossfs_package
+```
+
+**CentOS**
+
+```
+sudo yum localinstall your_ossfs_package
+```
