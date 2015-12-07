@@ -4,7 +4,7 @@
 
 ### ossfs 1.7.9
 
-[Ubuntu14.04 64bits]()
+[Ubuntu14.04 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9_ubuntu14.04_amd64.deb)
 
 [CentOS7.0 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9_centos7.0_x86_64.rpm)
 
