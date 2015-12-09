@@ -18,6 +18,8 @@
  * 请检查您在使用ossfs挂载时，填入的url参数是否正确，是否和bucket/access key id/access key secret匹配。
 * Q: ossfs提示ossfs: unable to access MOUNTPOINT /tmp/odat: No such file or directory 
  * 这是您未创建该目录导致的，在挂载前需要创建对应目录
+* Q: 我把bucket挂载到本地后，ls目录，却收到operation not permitted错误，这是为什么？
+ * 请检查您的bucket中，是否包含目录名含有不可见字符的OSS object。文件系统对文件/目录名有更严格的限制，因此会收到上述错误。使用其他工具对这些object重命名后，ls就能正确显示目录内容了。
 
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
