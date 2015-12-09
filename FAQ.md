@@ -21,4 +21,4 @@
 
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
-2. [oss官方论坛 FAQ](http://bbs.aliyun.com/read/267186.html)
+2. [OSS官方论坛 FAQ](http://bbs.aliyun.com/read/267186.html)
