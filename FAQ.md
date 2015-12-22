@@ -20,6 +20,11 @@
  * 这是您未创建该目录导致的，在挂载前需要创建对应目录
 * Q: 我把bucket挂载到本地后，ls目录，却收到operation not permitted错误，这是为什么？
  * 请检查您的bucket中，是否包含目录名含有不可见字符的OSS object。文件系统对文件/目录名有更严格的限制，因此会收到上述错误。使用其他工具对这些object重命名后，ls就能正确显示目录内容了。
+* Q: ossfs挂载时如何设置权限？
+ * 如果要允许其他用户访问挂载文件夹，可以在运行ossfs的时候指定`allow_other`参数：`./ossfs -o allow_other`
+ * 如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
+     - `sudo su user mkdir /tmp/ossfs`
+     - `sudo su user ./ossfs bucket-name /tmp/ossfs`
 
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
