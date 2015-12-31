@@ -21,10 +21,19 @@
 * Q: 我把bucket挂载到本地后，ls目录，却收到operation not permitted错误，这是为什么？
  * 请检查您的bucket中，是否包含目录名含有不可见字符的OSS object。文件系统对文件/目录名有更严格的限制，因此会收到上述错误。使用其他工具对这些object重命名后，ls就能正确显示目录内容了。
 * Q: ossfs挂载时如何设置权限？
- * 如果要允许其他用户访问挂载文件夹，可以在运行ossfs的时候指定`allow_other`参数：`./ossfs -o allow_other`
+ * 如果要允许其他用户访问挂载文件夹，可以在运行ossfs的时候指定`allow_other`参数：
+     - `ossfs your_bucket your_mount_point -ourl=your_endpoint -o allow_other`
  * 如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
      - `sudo su user mkdir /tmp/ossfs`
      - `sudo su user ./ossfs bucket-name /tmp/ossfs`
+* Q: 如何开机自动挂载ossfs？
+ * 首先请参考使用说明，把bucket name，access key id/secret等信息写入/etc/passwd-ossfs，并将该文件权限修改为640。
+     - `echo your_bucket_name:your_access_key_id:your_access_key_secret > /etc/passwd-ossfs`
+     - `chmod 640 /etc/passwd-ossfs`
+ * 然后在/etc/fstab中加入下面的命令
+     - `ossfs#your_bucket_name your_mount_point fuse _netdev,url=your_url,allow_other 0 0`
+     - 其中上述命令中的your_xxx信息需要根据您的bucket name等信息填入。
+     - 保存/etc/fstab文件。执行`mount -a`命令，如果没有报错，则说明设置正常。以后开机后，ossfs会自动加载您设置的bucket。
 
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
