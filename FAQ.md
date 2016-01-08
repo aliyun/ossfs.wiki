@@ -25,7 +25,7 @@
      - `ossfs your_bucket your_mount_point -ourl=your_endpoint -o allow_other`
  * 如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
      - `sudo su user mkdir /tmp/ossfs`
-     - `sudo su user ./ossfs bucket-name /tmp/ossfs`
+     - `sudo su user ossfs bucket-name /tmp/ossfs`
 * Q: 如何开机自动挂载ossfs？
   * Step 1 首先请参考使用说明，把bucket name，access key id/secret等信息写入/etc/passwd-ossfs，并将该文件权限修改为640。
      - `echo your_bucket_name:your_access_key_id:your_access_key_secret > /etc/passwd-ossfs`
