@@ -25,8 +25,8 @@
  * 如果要允许其他用户访问挂载文件夹，可以在运行ossfs的时候指定`allow_other`参数：
      - `ossfs your_bucket your_mount_point -ourl=your_endpoint -o allow_other`
  * 如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
-     - `sudo su user mkdir /tmp/ossfs`
-     - `sudo su user ossfs bucket-name /tmp/ossfs`
+     - `sudo -u user mkdir /tmp/ossfs`
+     - `sudo -u user ossfs bucket-name /tmp/ossfs`
 * Q: 如何开机自动挂载ossfs？
   * Step 1 首先请参考使用说明，把bucket name，access key id/secret等信息写入/etc/passwd-ossfs，并将该文件权限修改为640。
      - `echo your_bucket_name:your_access_key_id:your_access_key_secret > /etc/passwd-ossfs`
@@ -47,6 +47,17 @@
        - 上述命令是把ossfs启动脚本作为其他服务，开机自动启动。
    * 好了，现在ossfs就可以开机自动挂载了。总结起来，如果您是ubuntu14.04和centos6.5，您需要执行Step 1 ＋ Step 2A；如果您是centos7.0系统，您需要执行Step 1 ＋ Step 2B。
 
+* Q: 我需要以www用户挂载ossfs，此时如何设置开机自动挂载？
+ * 参照上面的问题的解答，Step 1照做，对Step 2B稍加修改，修改`/etc/init.d/ossfs`中的命令为：
+     
+     `sudo -u www ossfs your_bucket your_mountpoint -ourl=your_url`
+
+ * 设置自启动脚本中允许使用sudo，编辑/etc/sudoers，将其中的`Defaults requiretty`这行改为`#Defaults requiretty`（注释掉）
+* Q: 遇到`fusermount: failed to open current directory: Permission denied`错误如何解决？
+ * 这是[fuse的一个bug][fusermount-bug]，它要求当前用户对当前目录（非挂载目录）有读权限。解决的办法就是cd到一个有读权限的目录再运行ossfs命令
+
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
 2. [OSS官方论坛 FAQ](http://bbs.aliyun.com/read/267186.html)
+
+[fusermount-bug]: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=584541
