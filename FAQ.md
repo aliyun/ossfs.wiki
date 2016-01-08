@@ -16,6 +16,7 @@
 * Q: 为什么我在mount时遇到 ossfs: unable to access MOUNTPOINT /tmp/ossfs: Transport endpoint is not connected这样的错误？
  * 请先umount对应的目录。
  * 请检查您在使用ossfs挂载时，填入的url参数是否正确，是否和bucket/access key id/access key secret匹配。
+ * 特别注意：url中不包含bucket的名字。例如：您在oss控制台中看到bucket的域名是这样的：ossfs-test-1.oss-cn-hangzhou.aliyuncs.com。那么填入的url则是：http://oss-cn-hangzhou.aliyuncs.com。不要包含bucket名字。
 * Q: ossfs提示ossfs: unable to access MOUNTPOINT /tmp/odat: No such file or directory 
  * 这是您未创建该目录导致的，在挂载前需要创建对应目录
 * Q: 我把bucket挂载到本地后，ls目录，却收到operation not permitted错误，这是为什么？
