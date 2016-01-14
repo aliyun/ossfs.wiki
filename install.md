@@ -24,8 +24,14 @@ sudo apt-get install gdebi-core
 sudo gdebi your_ossfs_package
 ```
 
-**CentOS**
+**CentOS6.5及以上**
 
 ```
 sudo yum localinstall your_ossfs_package
+```
+
+**CentOS5.7**
+
+```
+sudo yum localinstall your_ossfs_package --nogpgcheck
 ```
