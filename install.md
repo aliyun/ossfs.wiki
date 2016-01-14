@@ -10,6 +10,8 @@
 
 [CentOS6.5 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.2_centos6.5_x86_64.rpm)
 
+[CentOS5.7 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.2_centos5.7_x86_64.rpm)
+
 ## 安装运行
 
 **Ubuntu**
