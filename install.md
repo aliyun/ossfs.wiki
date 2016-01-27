@@ -2,13 +2,15 @@
 
 我们已经为常见linux发行版制作了ossfs安装包，请从下面链接下载。
 
+### ossfs 1.7.9.3
+
+[Ubuntu14.04 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_ubuntu14.04_amd64.deb)
+
+[CentOS7.0 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos7.0_x86_64.rpm)
+
+[CentOS6.5 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos6.5_x86_64.rpm)
+
 ### ossfs 1.7.9.2
-
-[Ubuntu14.04 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.2_ubuntu14.04_amd64.deb)
-
-[CentOS7.0 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.2_centos7.0_x86_64.rpm)
-
-[CentOS6.5 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.2_centos6.5_x86_64.rpm)
 
 [CentOS5.7 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.2_centos5.7_x86_64.rpm)
 
