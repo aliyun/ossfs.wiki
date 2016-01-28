@@ -4,13 +4,13 @@
 
 ### ossfs 1.7.9.3
 
-[Ubuntu14.04 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_ubuntu14.04_amd64.deb)
+[Ubuntu 14.04 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_ubuntu14.04_amd64.deb)
 
-[CentOS7 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos7.0_x86_64.rpm)
+[CentOS 7 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos7.0_x86_64.rpm)
 
-[CentOS6 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos6.5_x86_64.rpm)
+[CentOS 6 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos6.5_x86_64.rpm)
 
-[CentOS5 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos5.11_x86_64.rpm)
+[CentOS 5 64bits](http://gosspublic.alicdn.com/ossfs/ossfs_1.7.9.3_centos5.11_x86_64.rpm)
 
 ## 安装运行
 
