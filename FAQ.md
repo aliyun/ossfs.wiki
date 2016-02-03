@@ -22,11 +22,15 @@
 * Q: 我把bucket挂载到本地后，ls目录，却收到operation not permitted错误，这是为什么？
  * 请检查您的bucket中，是否包含目录名含有不可见字符的OSS object。文件系统对文件/目录名有更严格的限制，因此会收到上述错误。使用其他工具对这些object重命名后，ls就能正确显示目录内容了。
 * Q: ossfs挂载时如何设置权限？
- * 如果要允许其他用户访问挂载文件夹，可以在运行ossfs的时候指定`allow_other`参数：
+ * 如果要允许其他用户访问挂载**文件夹**，可以在运行ossfs的时候指定`allow_other`参数：
      - `ossfs your_bucket your_mount_point -ourl=your_endpoint -o allow_other`
  * 如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
      - `sudo -u user mkdir /tmp/ossfs`
      - `sudo -u user ossfs bucket-name /tmp/ossfs`
+ * 为什么使用allow_other参数，仍然不能访问文件？
+     - 注意：allow_other是赋予挂载目录其他用户访问的权限，不是里面的文件！如果您要更改文件夹中的文件，请用chmod命令。
+ * allow_other默认赋予挂载目录777权限，我想让挂载目录的权限为770，该怎么办？
+     - 可以通过umask来设置，参见[这里](https://github.com/aliyun/ossfs/issues/5)。
 * Q: 如何开机自动挂载ossfs？
   * Step 1 首先请参考使用说明，把bucket name，access key id/secret等信息写入/etc/passwd-ossfs，并将该文件权限修改为640。
      - `echo your_bucket_name:your_access_key_id:your_access_key_secret > /etc/passwd-ossfs`
