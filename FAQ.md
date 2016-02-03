@@ -27,6 +27,7 @@
  * 如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
      - `sudo -u user mkdir /tmp/ossfs`
      - `sudo -u user ossfs bucket-name /tmp/ossfs`
+     - 注意：请确保/etc/passwd-ossfs这个文件存在，且权限为640。并且user和该文件的owner在同一个group内。假设/etc/passwd-ossfs的owner属于root这个group，而user不在，您需要将其添加到group中 `usermod -g root`。
  * 为什么使用allow_other参数，仍然不能访问文件？
      - 注意：allow_other是赋予挂载目录其他用户访问的权限，不是里面的文件！如果您要更改文件夹中的文件，请用chmod命令。
  * allow_other默认赋予挂载目录777权限，我想让挂载目录的权限为770，该怎么办？
