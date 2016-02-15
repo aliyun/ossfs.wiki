@@ -24,14 +24,19 @@
 * Q: ossfs挂载时如何设置权限？
  * 如果要允许其他用户访问挂载**文件夹**，可以在运行ossfs的时候指定`allow_other`参数：
      - `ossfs your_bucket your_mount_point -ourl=your_endpoint -o allow_other`
- * 如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
-     - `sudo -u user mkdir /tmp/ossfs`
-     - `sudo -u user ossfs bucket-name /tmp/ossfs`
-     - 注意：请确保/etc/passwd-ossfs这个文件存在，且权限为640。并且user和该文件的owner在同一个group内。假设/etc/passwd-ossfs的owner属于root这个group，而user不在，您需要将其添加到group中 `usermod -g root`。
  * 为什么使用allow_other参数，仍然不能访问文件？
      - 注意：allow_other是赋予挂载目录其他用户访问的权限，不是里面的文件！如果您要更改文件夹中的文件，请用chmod命令。
  * allow_other默认赋予挂载目录777权限，我想让挂载目录的权限为770，该怎么办？
      - 可以通过umask来设置，参见[这里](https://github.com/aliyun/ossfs/issues/5)。
+* Q：如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
+ * 方法1：
+     - 首先通过id命令获得指定用户的uid/gid信息。例如获取www用户的uid/gid信息：`id www`
+     - 然后挂载时指定uid/gid参数：`ossfs your_bucket your_mountpoint -ourl=your_url -ouid=your_uid -ogid=your_gid`
+     - 注意：uid/gid都是数字。
+ * 方法2：
+     - `sudo -u user mkdir /tmp/ossfs`
+     - `sudo -u user ossfs bucket-name /tmp/ossfs`
+     - 注意：请确保/etc/passwd-ossfs这个文件存在，且权限为640。并且user和该文件的owner在同一个group内。假设/etc/passwd-ossfs的owner属于root这个group，而user不在，您需要将其添加到group中 `usermod -g root`。
 * Q: 如何开机自动挂载ossfs？
   * Step 1 首先请参考使用说明，把bucket name，access key id/secret等信息写入/etc/passwd-ossfs，并将该文件权限修改为640。
      - `echo your_bucket_name:your_access_key_id:your_access_key_secret > /etc/passwd-ossfs`
