@@ -37,6 +37,8 @@
      - `sudo -u user mkdir /tmp/ossfs`
      - `sudo -u user ossfs bucket-name /tmp/ossfs`
      - 注意：请确保/etc/passwd-ossfs这个文件存在，且权限为640。并且user和该文件的owner在同一个group内。假设/etc/passwd-ossfs的owner属于root这个group，而user不在，您需要将其添加到group中 `usermod -g root`。
+* Q: 我不是root用户，如何umount ossfs挂载的目录
+ * `fusermount -u your_mountpoint`
 * Q: 如何开机自动挂载ossfs？
   * Step 1 首先请参考使用说明，把bucket name，access key id/secret等信息写入/etc/passwd-ossfs，并将该文件权限修改为640。
      - `echo your_bucket_name:your_access_key_id:your_access_key_secret > /etc/passwd-ossfs`
