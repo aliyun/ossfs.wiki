@@ -24,9 +24,9 @@
 * Q: 我的一个目录下有非常多的文件，为什么ls该目录很慢？
  * 假设一个目录下有n个文件，那么ls该目录至少需要n次OSS http requests。在文件非常多的时候，这可能造成严重的性能问题。
  * 您可以采用下面两个办法优化：
-  - 通过`-omax_stat_cache_size=xxx`参数增大stat cache的size，这样第一次ls会较慢，但是后续的ls就快了，因为文件的元数据都在本地cache中。默认这个值是1000，大约消耗4MB内存，请根据您机器内存大小调整为合适的值。
-  - 使用`ls -f`命令，这个命令会消除与OSS的n次http请求。
-  - 具体参见[issue 13](https://github.com/aliyun/ossfs/issues/13)
+     - 通过`-omax_stat_cache_size=xxx`参数增大stat cache的size，这样第一次ls会较慢，但是后续的ls就快了，因为文件的元数据都在本地cache中。默认这个值是1000，大约消耗4MB内存，请根据您机器内存大小调整为合适的值。
+     - 使用`ls -f`命令，这个命令会消除与OSS的n次http请求。
+     - 具体参见[issue 13](https://github.com/aliyun/ossfs/issues/13)
 * Q: ossfs挂载时如何设置权限？
  * 如果要允许其他用户访问挂载**文件夹**，可以在运行ossfs的时候指定`allow_other`参数：
      - `ossfs your_bucket your_mount_point -ourl=your_endpoint -o allow_other`
