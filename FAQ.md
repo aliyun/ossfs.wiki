@@ -13,6 +13,8 @@
  * ossfs不限制一定要阿里云的内网才可以使用，外网机器依然可以使用。
 * Q: ossfs能不能同时挂载多个OSS bucket
  * 可以的，在passwd-ossfs文件中写入多个OSS配置信息即可。支持不同帐号的OSS。
+* Q: 我在yum/apt-get安装ossfs，遇到`conflicts with file from package fuse-devel`的错误，请问是怎么回事？
+ * 您的系统中存在老版本的fuse，请先使用相关的包管理器卸载，再重新安装ossfs。
 * Q: ossfs工作不正常，如何debug？
  * 您可以使用在挂载时，加上`-d -o f2`参数，ossfs会把日志写入到系统日志中。在centos系统中，在/var/log/messages中。
  * 您也可以在挂载时使用`-d -d -o f2`参数，ossfs会把日志输出到屏幕上。
