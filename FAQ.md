@@ -78,6 +78,11 @@
  * 设置自启动脚本中允许使用sudo，编辑/etc/sudoers，将其中的`Defaults requiretty`这行改为`#Defaults requiretty`（注释掉）
 * Q: 遇到`fusermount: failed to open current directory: Permission denied`错误如何解决？
  * 这是[fuse的一个bug][fusermount-bug]，它要求当前用户对当前目录（非挂载目录）有读权限。解决的办法就是cd到一个有读权限的目录再运行ossfs命令
+* Q: 使用ECS挂载ossfs，如何避免因后台程序扫描文件而产生费用？
+ * 程序扫描ossfs挂载的目录，会转换成向OSS的请求，如果请求次数很多，会产生费用（1分钱/1万次）。如果是[updatedb](http://linux.die.net/man/8/updatedb)，可以通过修改`/etc/updatedb.conf`让它跳过。具体做法是：
+     
+     1. 在`PRUNEFS = `后面加上`fuse.ossfs`
+     2. 在`PRUNEPATHS = `后面加上挂载的目录
 
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
