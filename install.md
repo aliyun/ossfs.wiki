@@ -1,7 +1,6 @@
 ## 安装包下载
 
-我们已经为常见linux发行版制作了ossfs安装包，请从这里下载。
-[这里](https://github.com/aliyun/ossfs/releases)
+我们已经为常见linux发行版制作了ossfs安装包，请从[这里](https://github.com/aliyun/ossfs/releases)下载。
 
 ## 安装运行
 
