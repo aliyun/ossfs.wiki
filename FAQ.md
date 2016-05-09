@@ -83,6 +83,12 @@
      
      1. 在`PRUNEFS = `后面加上`fuse.ossfs`
      2. 在`PRUNEPATHS = `后面加上挂载的目录
+* Q: 使用ossfs上传到OSS的文件Content-Type全是"application/octet-stream"是怎么回事？
+ * ossfs通过查询`/etc/mime.types`中的内容来确定文件的Content-Type，请检查这个文件是否存在，如果不存在，则需要添加：
+
+     1. 对于ubuntu可以通过`sudo apt-get install mime-support`来添加
+     2. 对于centos可以通过`sudo yum install mailcap`来添加
+     3. 也可以手动添加，每种格式一行，每行格式为：`application/javascript        js`
 
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
