@@ -1,37 +1,69 @@
 ## FAQ ##
 
-* Q: ossfs适合什么样的程序？ 
+### 1
+
+* Q: ossfs适合什么样的程序？
  * ossfs能把oss bucket挂载到本地，如果您使用的软件没有支持OSS，但您又想让数据能自动同步到OSS，那么ossfs是很好的选择。
+
+### 2
+
 * Q: ossfs有什么局限性？
  * 由于数据需要经过网络同步到云端，ossfs在性能和功能上可能与本地文件系统有差距。如果您想让数据库等对io要求很高的应用跑在ossfs挂载的盘上，请慎重考虑。和本地文件系统具体差异：
  * 随机或者追加写文件会导致整个文件的重写。
- * 元数据操作，例如list directory，性能较差，因为需要远程访问OSS服务器。 
- * 文件/文件夹的rename操作不是原子的。 
- * 多个客户端挂载同一个oss bucket时，依赖用户自行协调各个客户端的行为。例如避免多个客户端写同一个文件等等。 
+ * 元数据操作，例如list directory，性能较差，因为需要远程访问OSS服务器。
+ * 文件/文件夹的rename操作不是原子的。
+ * 多个客户端挂载同一个oss bucket时，依赖用户自行协调各个客户端的行为。例如避免多个客户端写同一个文件等等。
  * 不支持hard link。
-* Q: ossfs一定要阿里云的机器才能用么？ 
+
+### 3
+
+* Q: ossfs一定要阿里云的机器才能用么？
  * ossfs不限制一定要阿里云的内网才可以使用，外网机器依然可以使用。
+
+### 4
+
 * Q: ossfs能不能同时挂载多个OSS bucket
  * 可以的，在passwd-ossfs文件中写入多个OSS配置信息即可。支持不同帐号的OSS。
+
+### 5
+
 * Q: 我在yum/apt-get安装ossfs，遇到`conflicts with file from package fuse-devel`的错误，请问是怎么回事？
  * 您的系统中存在老版本的fuse，请先使用相关的包管理器卸载，再重新安装ossfs。
+
+### 6
+
 * Q: ossfs工作不正常，如何debug？
  * 您可以使用在挂载时，加上`-d -o f2`参数，ossfs会把日志写入到系统日志中。在centos系统中，在/var/log/messages中。
- * 您也可以在挂载时使用`-d -d -o f2`参数，ossfs会把日志输出到屏幕上。
+ * 您也可以在挂载时使用`-f -d -o f2`参数，ossfs会把日志输出到屏幕上。
+
+### 7
+
 * Q: 为什么我在mount时遇到 ossfs: unable to access MOUNTPOINT /tmp/ossfs: Transport endpoint is not connected这样的错误？
  * 请先umount对应的目录。
  * 请检查您在使用ossfs挂载时，填入的url参数是否正确，是否和bucket/access key id/access key secret匹配。
  * 特别注意：url中不包含bucket的名字。例如：您在oss控制台中看到bucket的域名是这样的：`ossfs-test-1.oss-cn-hangzhou.aliyuncs.com`。那么填入的url则是：`http://oss-cn-hangzhou.aliyuncs.com`。
-* Q: ossfs提示ossfs: unable to access MOUNTPOINT /tmp/odat: No such file or directory 
+
+### 8
+
+* Q: ossfs提示ossfs: unable to access MOUNTPOINT /tmp/odat: No such file or directory
  * 这是您未创建该目录导致的，在挂载前需要创建对应目录
+
+### 9
+
 * Q: 我把bucket挂载到本地后，ls目录，却收到operation not permitted错误，这是为什么？
  * 请检查您的bucket中，是否包含目录名含有不可见字符的OSS object。文件系统对文件/目录名有更严格的限制，因此会收到上述错误。使用其他工具对这些object重命名后，ls就能正确显示目录内容了。
+
+### 10
+
 * Q: 我的一个目录下有非常多的文件，为什么ls该目录很慢？
  * 假设一个目录下有n个文件，那么ls该目录至少需要n次OSS http requests。在文件非常多的时候，这可能造成严重的性能问题。
  * 您可以采用下面两个办法优化：
      - 通过`-omax_stat_cache_size=xxx`参数增大stat cache的size，这样第一次ls会较慢，但是后续的ls就快了，因为文件的元数据都在本地cache中。默认这个值是1000，大约消耗4MB内存，请根据您机器内存大小调整为合适的值。
      - 使用`ls -f`命令，这个命令会消除与OSS的n次http请求。
      - 具体参见[issue 13](https://github.com/aliyun/ossfs/issues/13)
+
+### 11
+
 * Q: ossfs挂载时如何设置权限？
  * 如果要允许其他用户访问挂载**文件夹**，可以在运行ossfs的时候指定`allow_other`参数：
      - `ossfs your_bucket your_mount_point -ourl=your_endpoint -o allow_other`
@@ -39,17 +71,21 @@
      - 注意：allow_other是赋予挂载目录其他用户访问的权限，不是里面的文件！如果您要更改文件夹中的文件，请用chmod命令。
  * allow_other默认赋予挂载目录777权限，我想让挂载目录的权限为770，该怎么办？
      - 可以通过umask来设置，参见[这里](https://github.com/aliyun/ossfs/issues/5)。
+
+### 12
+
 * Q：如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
- * 方法1：
-     - 首先通过id命令获得指定用户的uid/gid信息。例如获取www用户的uid/gid信息：`id www`
-     - 然后挂载时指定uid/gid参数：`ossfs your_bucket your_mountpoint -ourl=your_url -ouid=your_uid -ogid=your_gid`
-     - 注意：uid/gid都是数字。
- * 方法2：
-     - `sudo -u user mkdir /tmp/ossfs`
-     - `sudo -u user ossfs bucket-name /tmp/ossfs`
-     - 注意：请确保/etc/passwd-ossfs这个文件存在，且权限为640。并且user和该文件的owner在同一个group内。假设/etc/passwd-ossfs的owner属于root这个group，而user不在，您需要将其添加到group中 `usermod -g root`。
+  - 首先通过id命令获得指定用户的uid/gid信息。例如获取www用户的uid/gid信息：`id www`
+  - 然后挂载时指定uid/gid参数：`ossfs your_bucket your_mountpoint -ourl=your_url -ouid=your_uid -ogid=your_gid`
+  - 注意：uid/gid都是数字。
+
+### 13
+
 * Q: 我不是root用户，如何umount ossfs挂载的目录
  * `fusermount -u your_mountpoint`
+
+### 14
+
 * Q: 如何开机自动挂载ossfs？
   * Step 1 首先请参考使用说明，把bucket name，access key id/secret等信息写入/etc/passwd-ossfs，并将该文件权限修改为640。
      - `echo your_bucket_name:your_access_key_id:your_access_key_secret > /etc/passwd-ossfs`
@@ -70,25 +106,63 @@
        - 上述命令是把ossfs启动脚本作为其他服务，开机自动启动。
    * 好了，现在ossfs就可以开机自动挂载了。总结起来，如果您是ubuntu14.04和centos6.5，您需要执行Step 1 ＋ Step 2A；如果您是centos7.0系统，您需要执行Step 1 ＋ Step 2B。
 
-* Q: 我需要以www用户挂载ossfs，此时如何设置开机自动挂载？
- * 参照上面的问题的解答，Step 1照做，对Step 2B稍加修改，修改`/etc/init.d/ossfs`中的命令为：
-     
-     `sudo -u www ossfs your_bucket your_mountpoint -ourl=your_url`
+### 15
 
- * 设置自启动脚本中允许使用sudo，编辑/etc/sudoers，将其中的`Defaults requiretty`这行改为`#Defaults requiretty`（注释掉）
 * Q: 遇到`fusermount: failed to open current directory: Permission denied`错误如何解决？
  * 这是[fuse的一个bug][fusermount-bug]，它要求当前用户对当前目录（非挂载目录）有读权限。解决的办法就是cd到一个有读权限的目录再运行ossfs命令
+
+### 16
+
 * Q: 使用ECS挂载ossfs，如何避免因后台程序扫描文件而产生费用？
  * 程序扫描ossfs挂载的目录，会转换成向OSS的请求，如果请求次数很多，会产生费用（1分钱/1万次）。如果是[updatedb](http://linux.die.net/man/8/updatedb)，可以通过修改`/etc/updatedb.conf`让它跳过。具体做法是：
-     
+
      1. 在`PRUNEFS = `后面加上`fuse.ossfs`
      2. 在`PRUNEPATHS = `后面加上挂载的目录
+
+### 17
+
 * Q: 使用ossfs上传到OSS的文件Content-Type全是"application/octet-stream"是怎么回事？
  * ossfs通过查询`/etc/mime.types`中的内容来确定文件的Content-Type，请检查这个文件是否存在，如果不存在，则需要添加：
 
      1. 对于ubuntu可以通过`sudo apt-get install mime-support`来添加
      2. 对于centos可以通过`sudo yum install mailcap`来添加
      3. 也可以手动添加，每种格式一行，每行格式为：`application/javascript        js`
+
+### 18
+
+Q: 如何使用supervisor启动ossfs？
+
+1. 安装supervisor，在ubuntu中执行`sudo apt-get install supervisor`
+2. 建立一个目录，编辑ossfs的启动脚本：
+
+        mkdir /root/ossfs_scripts
+        vi /root/ossfs_scripts/start_ossfs.sh
+        # contents of start_ossfs.sh
+        fusermount -u /mnt/ossfs
+        exec ossfs ... -f
+
+3. 编辑`/etc/supervisor/supervisord.conf`：
+
+        [program:ossfs]
+        command=bash /root/ossfs_scripts/start_ossfs.sh
+        logfile=/var/log/ossfs.log
+        log_stdout=true
+        log_stderr=true
+        logfile_maxbytes=1MB
+        logfile_backups=10
+
+4. 运行supervisor：
+
+        supervisord
+
+5. 确认一切正常：
+
+        ps aux | grep supervisor # 应该能看到supervisor进程
+        ps aux | grep ossfs # 应该能看到ossfs进程
+        killall ossfs # 杀掉ossfs进程，supervisor应该会重启它
+        ps aux | grep ossfs # 应该能看到ossfs进程
+
+如果出错，请检查`/var/log/supervisor/supervisord.log`和`/var/log/ossfs.log`。
 
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
