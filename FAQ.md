@@ -74,7 +74,7 @@
 
 ### 12
 
-* Q：如果要使挂载的文件夹(/tmp/ossfs)属于某个user，则需要以user的身份创建挂载文件夹和使用ossfs：
+* Q：如果要使挂载的文件夹(/tmp/ossfs)属于某个user：
   - 首先通过id命令获得指定用户的uid/gid信息。例如获取www用户的uid/gid信息：`id www`
   - 然后挂载时指定uid/gid参数：`ossfs your_bucket your_mountpoint -ourl=your_url -ouid=your_uid -ogid=your_gid`
   - 注意：uid/gid都是数字。
