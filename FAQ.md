@@ -113,11 +113,18 @@
 
 ### 16
 
-* Q: 使用ECS挂载ossfs，如何避免因后台程序扫描文件而产生费用？
- * 程序扫描ossfs挂载的目录，会转换成向OSS的请求，如果请求次数很多，会产生费用（1分钱/1万次）。如果是[updatedb](http://linux.die.net/man/8/updatedb)，可以通过修改`/etc/updatedb.conf`让它跳过。具体做法是：
+Q: 使用ECS挂载ossfs，如何避免因后台程序扫描文件而产生费用？
+
+程序扫描ossfs挂载的目录，会转换成向OSS的请求，如果请求次数很多，会产生费用（1分钱/1万次）。如果是[updatedb](http://linux.die.net/man/8/updatedb)，可以通过修改`/etc/updatedb.conf`让它跳过。具体做法是：
 
      1. 在`PRUNEFS = `后面加上`fuse.ossfs`
      2. 在`PRUNEPATHS = `后面加上挂载的目录
+
+1. 如何确定是哪个进程扫了我的目录？
+  - 首先安装auditd: `sudo apt-get install auditd`
+  - 启动auditd: `sudo service auditd start`
+  - 设置监视挂载目录: `auditctl -w /mnt/ossfs`
+  - 在auditlog中可以查看是哪些进程访问了这个目录：`ausearch -i | grep /mnt/ossfs`
 
 ### 17
 
