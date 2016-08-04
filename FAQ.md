@@ -164,8 +164,26 @@ Q: 如何使用supervisor启动ossfs？
 
 如果出错，请检查`/var/log/supervisor/supervisord.log`和`/var/log/ossfs.log`。
 
+### 19
+
+Q: 遇到"fuse: warning: library too old, some operations may not work"怎么办？
+
+出现的原因是：ossfs编译时所使用的libfuse版本 比运行时链接到的libfuse版本高。
+
+在CentOS-5.x和CentOS-6.x上我们提供的rpm包里包含了libfuse-2.8.4，如果在运行的时候环境中有libfuse-2.8.3，并且ossfs被链接到了旧版本的fuse上，就会出现上述warning。
+
+1. 如何确认ossfs运行时链接的fuse版本？
+  - ldd $(which ossfs) | grep fuse
+  - 例如结果是"/lib64/libfuse.so.2"，那么通过`ls -l /lib64/libfuse*`可以看到fuse的版本
+2. 如何让ossfs链接到正确的版本？
+  - 首先通过`rpm -ql ossfs | grep fuse`找到libfuse的目录
+  - 例如结果是"/usr/lib/libfuse.so.2"，则通过`LD_LIBRARY_PATH=/usr/lib ossfs ...`运行ossfs
+3. 我能忽略这个WARNING吗？
+  - 最好不要，见[这个bug][s3fs-issue-fuse-version]
+
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
 2. [OSS官方论坛 FAQ](http://bbs.aliyun.com/read/267186.html)
 
 [fusermount-bug]: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=584541
+[s3fs-issue-fuse-version]: https://github.com/s3fs-fuse/s3fs-fuse/issues/42
