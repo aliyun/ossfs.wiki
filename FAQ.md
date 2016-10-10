@@ -148,7 +148,7 @@ Q: 如何使用supervisor启动ossfs？
         fusermount -u /mnt/ossfs
         exec ossfs ... -f
 
-3. 编辑`/etc/supervisor/supervisord.conf`：
+3. 编辑`/etc/supervisor/supervisord.conf`，在最后加入下面一段：
 
         [program:ossfs]
         command=bash /root/ossfs_scripts/start_ossfs.sh
