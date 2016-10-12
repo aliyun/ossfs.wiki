@@ -188,6 +188,18 @@ Q: 遇到"fuse: warning: library too old, some operations may not work"怎么办
 3. 我能忽略这个WARNING吗？
   - 最好不要，见[这个bug][s3fs-issue-fuse-version]
 
+### 20
+
+Q: 为什么用ossfs看到的文件信息（例如大小）与其他工具看到的不一致？
+
+因为ossfs默认会缓存文件的元信息（包括大小/权限等），这样就不需要每次`ls`的时候向OSS发送请求，加快速度。
+如果用户通过其他程序（例如SDK/官网控制台/osscmd等）对文件进行了修改，那么有可能在ossfs中看到的文件信息
+没有及时更新。
+
+如果想禁止ossfs的缓存，那么可以在挂载的时候加上如下参数：
+
+`-omax_stat_cache_size=0`
+
 ## 相关链接 ##
 1. [s3fs FAQ](https://github.com/s3fs-fuse/s3fs-fuse/wiki/FAQ)
 2. [OSS官方论坛 FAQ](http://bbs.aliyun.com/read/267186.html)
