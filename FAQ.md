@@ -27,7 +27,7 @@
 
 ### 5
 
-* Q: 我在yum/apt-get安装ossfs，遇到`conflicts with file from package fuse-devel`的错误，请问是怎么回事？
+* Q: 我在yum/apt-get安装ossfs，遇到`conflicts with file from package fuse`的错误，请问是怎么回事？
  * 您的系统中存在老版本的fuse，请先使用相关的包管理器卸载，再重新安装ossfs。
 
 ### 6
