@@ -144,9 +144,12 @@ Q: 如何使用supervisor启动ossfs？
 
         mkdir /root/ossfs_scripts
         vi /root/ossfs_scripts/start_ossfs.sh
-        # contents of start_ossfs.sh
+
+        写入如下数据：
+        # 卸载
         fusermount -u /mnt/ossfs
-        exec ossfs ... -f
+        # 重新挂载，必须要增加-f参数运行ossfs，让ossfs在前台运行
+        exec ossfs my-bucket my-mount-point -ourl=my-oss-endpoint -f
 
 3. 编辑`/etc/supervisor/supervisord.conf`，在最后加入下面一段：
 
@@ -166,7 +169,7 @@ Q: 如何使用supervisor启动ossfs？
 
         ps aux | grep supervisor # 应该能看到supervisor进程
         ps aux | grep ossfs # 应该能看到ossfs进程
-        killall ossfs # 杀掉ossfs进程，supervisor应该会重启它
+        kill -9 ossfs # 杀掉ossfs进程，supervisor应该会重启它, 不要使用killall, 因为killall发送SIGTERM，进程正常退出，supervisor不再去重新运行ossfs
         ps aux | grep ossfs # 应该能看到ossfs进程
 
 如果出错，请检查`/var/log/supervisor/supervisord.log`和`/var/log/ossfs.log`。
